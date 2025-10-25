@@ -1,0 +1,3446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REVEREND GEORGE OMONDI EVANGELISM MINISTRY</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4a6bff;
+      --secondary-color: #6c5ce7;
+      --accent-color: #ff4757;
+      --success-color: #2ed573;
+      --warning-color: #ffa502;
+      --text-color: #333;
+      --light-gray: #f5f6fa;
+      --dark-gray: #a4b0be;
+      --white: #ffffff;
+      --dark-bg: #121212;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --kids-color: #ff9ff3;
+      --header-height: 70px;
+      --sidebar-width: 250px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-gray);
+      min-height: 100vh;
+      color: var(--text-color);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--white);
+    }
+    
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      height: var(--header-height);
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .logo i {
+      margin-right: 10px;
+      font-size: 24px;
+    }
+    
+    .user-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-name {
+      font-weight: 500;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+    
+    .logout-btn {
+      padding: 8px 15px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+    
+    .logout-btn:hover {
+      background: #e84141;
+      transform: translateY(-2px);
+    }
+    
+    /* Main Container */
+    .main-container {
+      display: flex;
+      min-height: calc(100vh - var(--header-height));
+      margin-top: var(--header-height);
+    }
+    
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(135deg, #2c3e50, #4a6bff);
+      color: white;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+      position: fixed;
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      z-index: 900;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .sidebar-menu li {
+      margin-bottom: 5px;
+    }
+    
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+    
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--accent-color);
+    }
+    
+    .sidebar-menu i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+    
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 30px;
+      background-color: var(--light-gray);
+      margin-left: var(--sidebar-width);
+      min-height: calc(100vh - var(--header-height));
+    }
+    
+    body.dark-mode .content {
+      background-color: var(--dark-bg);
+    }
+    
+    .section-title {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    body.dark-mode .section-title {
+      color: var(--secondary-color);
+    }
+    
+    .section-title i {
+      margin-right: 10px;
+    }
+    
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--dark-gray);
+      margin-bottom: 30px;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+    
+    /* Dashboard Cards */
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    body.dark-mode .card {
+      background-color: #1e1e1e;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .card-title {
+      color: var(--white);
+    }
+    
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+    
+    .card-content {
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    body.dark-mode .card-content {
+      color: var(--white);
+    }
+    
+    .card-footer {
+      margin-top: 15px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      font-size: 15px;
+    }
+    
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+    
+    .btn-lg {
+      padding: 12px 25px;
+      font-size: 16px;
+    }
+    
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #3a56e0;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: var(--secondary-color);
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #5d4bc9;
+      transform: translateY(-2px);
+    }
+    
+    .btn-accent {
+      background: var(--accent-color);
+      color: white;
+    }
+    
+    .btn-accent:hover {
+      background: #e84141;
+      transform: translateY(-2px);
+    }
+    
+    .btn-success {
+      background: var(--success-color);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: #25b562;
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    body.dark-mode .btn-outline {
+      color: var(--white);
+      border-color: var(--white);
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    body.dark-mode .btn-outline:hover {
+      background: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+    
+    /* Events Section */
+    .events-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+    }
+    
+    .event-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .event-card {
+      background-color: #1e1e1e;
+    }
+    
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .event-image {
+      height: 180px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .event-details {
+      padding: 20px;
+    }
+    
+    .event-date {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+    
+    body.dark-mode .event-date {
+      color: var(--secondary-color);
+    }
+    
+    .event-date i {
+      margin-right: 8px;
+    }
+    
+    .event-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .event-title {
+      color: var(--white);
+    }
+    
+    .event-description {
+      color: var(--dark-gray);
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    .event-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: var(--dark-gray);
+    }
+    
+    /* Sermons Section */
+    .sermons-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .sermon-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .sermon-card {
+      background-color: #1e1e1e;
+    }
+    
+    .sermon-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .sermon-thumbnail {
+      height: 180px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .sermon-details {
+      padding: 20px;
+    }
+    
+    .sermon-series {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    
+    .sermon-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .sermon-title {
+      color: var(--white);
+    }
+    
+    .sermon-meta {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--dark-gray);
+    }
+    
+    .sermon-meta i {
+      margin-right: 5px;
+    }
+    
+    .sermon-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    /* Donations Section */
+    .donation-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .donation-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    body.dark-mode .donation-card {
+      background-color: #1e1e1e;
+    }
+    
+    .donation-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .donation-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: var(--success-color);
+    }
+    
+    .donation-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      font-size: 20px;
+    }
+    
+    body.dark-mode .donation-title {
+      color: var(--white);
+    }
+    
+    .donation-desc {
+      color: var(--dark-gray);
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .donation-details {
+      text-align: left;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+    }
+    
+    body.dark-mode .donation-details {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .donation-details p {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    .donation-details strong {
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .donation-details strong {
+      color: var(--white);
+    }
+    
+    /* Children's Section */
+    .kids-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .video-card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .video-card {
+      background-color: #1e1e1e;
+    }
+    
+    .video-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .video-info {
+      padding: 15px;
+    }
+    
+    .video-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .video-title {
+      color: var(--white);
+    }
+    
+    .video-desc {
+      color: var(--dark-gray);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    
+    /* Prayer Section */
+    .prayer-requests {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .prayer-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .prayer-card {
+      background-color: #1e1e1e;
+    }
+    
+    .prayer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .prayer-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      font-size: 18px;
+    }
+    
+    body.dark-mode .prayer-title {
+      color: var(--white);
+    }
+    
+    .prayer-content {
+      color: var(--dark-gray);
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    .prayer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--dark-gray);
+      margin-top: 15px;
+    }
+    
+    .prayer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    /* Notes Section */
+    .notes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .note-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    body.dark-mode .note-card {
+      background-color: #1e1e1e;
+    }
+    
+    .note-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .note-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      font-size: 18px;
+    }
+    
+    body.dark-mode .note-title {
+      color: var(--white);
+    }
+    
+    .note-content {
+      color: var(--dark-gray);
+      margin-bottom: 15px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    
+    .note-date {
+      font-size: 13px;
+      color: var(--dark-gray);
+      margin-top: auto;
+    }
+    
+    .note-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    /* Teaching Tools Section */
+    .teaching-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .tool-card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+    
+    body.dark-mode .tool-card {
+      background-color: #1e1e1e;
+    }
+    
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .tool-icon {
+      font-size: 50px;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .tool-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      font-size: 20px;
+    }
+    
+    body.dark-mode .tool-title {
+      color: var(--white);
+    }
+    
+    .tool-desc {
+      color: var(--dark-gray);
+      font-size: 15px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    /* Whiteboard Section */
+    .whiteboard-container {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    
+    body.dark-mode .whiteboard-container {
+      background-color: #1e1e1e;
+    }
+    
+    .whiteboard-tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .whiteboard-tool {
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #f1f3f4;
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .whiteboard-tool {
+      background: #3d3d3d;
+      color: white;
+    }
+    
+    .whiteboard-tool.active {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    .whiteboard-canvas {
+      width: 100%;
+      height: 500px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      touch-action: none;
+    }
+    
+    body.dark-mode .whiteboard-canvas {
+      border-color: #555;
+    }
+    
+    /* Files Section */
+    .file-manager-container {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    
+    body.dark-mode .file-manager-container {
+      background-color: #1e1e1e;
+    }
+    
+    .file-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .file-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .file-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: var(--card-bg);
+      text-align: center;
+    }
+    
+    body.dark-mode .file-item {
+      background-color: #1e1e1e;
+    }
+    
+    .file-item:hover {
+      background: #f1f3f4;
+      transform: translateY(-3px);
+    }
+    
+    body.dark-mode .file-item:hover {
+      background: #3d3d3d;
+    }
+    
+    .file-icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .file-name {
+      text-align: center;
+      font-size: 14px;
+      word-break: break-all;
+      color: var(--text-color);
+      font-weight: 500;
+    }
+    
+    body.dark-mode .file-name {
+      color: var(--white);
+    }
+    
+    .file-meta {
+      font-size: 12px;
+      color: var(--dark-gray);
+      margin: 5px 0;
+      text-align: center;
+    }
+    
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .modal-content {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      animation: modalFadeIn 0.3s ease;
+    }
+    
+    body.dark-mode .modal-content {
+      background-color: #1e1e1e;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 20px 20px 0 20px;
+    }
+    
+    .modal-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .modal-title {
+      color: var(--white);
+    }
+    
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--dark-gray);
+      transition: all 0.3s ease;
+    }
+    
+    .close-modal:hover {
+      color: var(--accent-color);
+      transform: rotate(90deg);
+    }
+    
+    .modal-body {
+      padding: 0 20px 20px 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+    
+    body.dark-mode .form-group label {
+      color: var(--white);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    body.dark-mode .form-control {
+      background-color: #2d2d2d;
+      color: var(--white);
+      border-color: #555;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(74, 107, 255, 0.2);
+    }
+    
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 0 20px 20px 20px;
+    }
+    
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 220px;
+      }
+      
+      .content {
+        margin-left: 220px;
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 10px 0;
+      }
+      
+      .sidebar-menu {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 10px;
+      }
+      
+      .sidebar-menu li {
+        margin-right: 10px;
+        margin-bottom: 0;
+        white-space: nowrap;
+      }
+      
+      .sidebar-menu a {
+        padding: 10px 15px;
+      }
+      
+      .content {
+        margin-left: 0;
+        padding: 15px;
+      }
+      
+      .header {
+        padding: 0 15px;
+      }
+      
+      .logo {
+        font-size: 18px;
+      }
+      
+      .user-name {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+      }
+      
+      .logo {
+        margin-bottom: 10px;
+      }
+      
+      .user-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+      
+      .dashboard-cards,
+      .events-container,
+      .sermons-container,
+      .donation-methods,
+      .kids-videos,
+      .prayer-requests,
+      .notes-container,
+      .teaching-tools,
+      .file-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-church"></i>
+      <span>REV. GEORGE OMONDI MINISTRY</span>
+    </div>
+    <div class="user-controls">
+      <div class="user-info">
+        <span class="user-name">Welcome, User</span>
+        <img src="https://via.placeholder.com/150" alt="User" class="user-avatar">
+      </div>
+      <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" class="active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="ministry">
+            <i class="fas fa-church"></i> Ministry
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="events">
+            <i class="fas fa-calendar-alt"></i> Events
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="sermons">
+            <i class="fas fa-bible"></i> Sermons
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="donations">
+            <i class="fas fa-donate"></i> Donations
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="children">
+            <i class="fas fa-child"></i> Children's Ministry
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="prayer">
+            <i class="fas fa-pray"></i> Prayer Wall
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="notes">
+            <i class="fas fa-book"></i> Notes
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="teaching">
+            <i class="fas fa-chalkboard-teacher"></i> Teaching Tools
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="whiteboard">
+            <i class="fas fa-paint-brush"></i> Whiteboard
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="files">
+            <i class="fas fa-folder"></i> Files
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Content Area -->
+    <main class="content">
+      <!-- Dashboard Section (Default View) -->
+      <section id="dashboard-section">
+        <h2 class="section-title">
+          <i class="fas fa-tachometer-alt"></i> Ministry Dashboard
+        </h2>
+        <p class="section-subtitle">
+          Welcome to your ministry dashboard. Here you can manage all aspects of your evangelism ministry, 
+          from events and sermons to donations and teaching resources.
+        </p>
+        
+        <div class="dashboard-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Upcoming Events</h3>
+              <div class="card-icon" style="background: var(--primary-color);">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>View and manage all upcoming ministry events, crusades, and bible studies.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="showSection('events')">
+                View Events
+              </button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Sermon Library</h3>
+              <div class="card-icon" style="background: var(--secondary-color);">
+                <i class="fas fa-bible"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>Access your sermon library, upload new messages, and manage sermon series.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="showSection('sermons')">
+                View Sermons
+              </button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Donations</h3>
+              <div class="card-icon" style="background: var(--success-color);">
+                <i class="fas fa-donate"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>Manage donation methods and view recent contributions to the ministry.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="showSection('donations')">
+                View Donations
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <h3 class="section-title">
+          <i class="fas fa-calendar-check"></i> Upcoming Events
+        </h3>
+        
+        <div class="events-container">
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?church" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 15, 2023 • 10:00 AM
+              </div>
+              <h4 class="event-title">Sunday Worship Service</h4>
+              <p class="event-description">
+                Join us for our weekly Sunday worship service with powerful preaching and anointing.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Main Sanctuary</span>
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?bible" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 20, 2023 • 7:00 PM
+              </div>
+              <h4 class="event-title">Midweek Bible Study</h4>
+              <p class="event-description">
+                Deep dive into the Word of God with our midweek bible study session.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Fellowship Hall</span>
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?prayer" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 25, 2023 • 9:00 AM
+              </div>
+              <h4 class="event-title">Community Outreach</h4>
+              <p class="event-description">
+                Join us as we take the gospel to the streets and minister to our community.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> City Park</span>
+                <span><i class="fas fa-user"></i> Ministry Team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Ministry Section -->
+      <section id="ministry-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-church"></i> Ministry Overview
+        </h2>
+        <p class="section-subtitle">
+          Manage all aspects of your ministry, from team members to outreach programs and discipleship.
+        </p>
+        
+        <div class="dashboard-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ministry Team</h3>
+              <div class="card-icon" style="background: var(--primary-color);">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>View and manage your ministry team members and their roles.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="openModal('teamModal')">
+                Manage Team
+              </button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Outreach Programs</h3>
+              <div class="card-icon" style="background: var(--secondary-color);">
+                <i class="fas fa-hands-helping"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>Organize and track your community outreach and evangelism programs.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="openModal('outreachModal')">
+                View Programs
+              </button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Discipleship</h3>
+              <div class="card-icon" style="background: var(--success-color);">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <p>Track discipleship progress and assign mentors to new believers.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="openModal('discipleshipModal')">
+                Discipleship Tools
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-header">
+            <h3 class="card-title">Ministry Statistics</h3>
+            <div class="card-icon" style="background: var(--accent-color);">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+          <div class="card-content">
+            <p>Track the growth and impact of your ministry with these key metrics:</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">1,250</div>
+                <div style="font-size: 14px; color: var(--dark-gray);">Members</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">48</div>
+                <div style="font-size: 14px; color: var(--dark-gray);">Events This Year</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">75</div>
+                <div style="font-size: 14px; color: var(--dark-gray);">New Believers</div>
+              </div>
+              <div style="text-align: center;">
+                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">12</div>
+                <div style="font-size: 14px; color: var(--dark-gray);">Ministry Partners</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Events Section -->
+      <section id="events-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-calendar-alt"></i> Events Management
+        </h2>
+        <p class="section-subtitle">
+          Create, manage, and promote your ministry events, crusades, and meetings.
+        </p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <button class="btn btn-primary" onclick="openModal('addEventModal')">
+              <i class="fas fa-plus"></i> Add New Event
+            </button>
+          </div>
+          <div>
+            <input type="text" placeholder="Search events..." style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+          </div>
+        </div>
+        
+        <div class="events-container">
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?church" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 15, 2023 • 10:00 AM
+              </div>
+              <h4 class="event-title">Sunday Worship Service</h4>
+              <p class="event-description">
+                Join us for our weekly Sunday worship service with powerful preaching and anointing.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Main Sanctuary</span>
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-sm btn-primary">Edit</button>
+                <button class="btn btn-sm btn-secondary">Promote</button>
+                <button class="btn btn-sm btn-outline">View Registrations</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?bible" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 20, 2023 • 7:00 PM
+              </div>
+              <h4 class="event-title">Midweek Bible Study</h4>
+              <p class="event-description">
+                Deep dive into the Word of God with our midweek bible study session.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Fellowship Hall</span>
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-sm btn-primary">Edit</button>
+                <button class="btn btn-sm btn-secondary">Promote</button>
+                <button class="btn btn-sm btn-outline">View Registrations</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?prayer" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> June 25, 2023 • 9:00 AM
+              </div>
+              <h4 class="event-title">Community Outreach</h4>
+              <p class="event-description">
+                Join us as we take the gospel to the streets and minister to our community.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> City Park</span>
+                <span><i class="fas fa-user"></i> Ministry Team</span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-sm btn-primary">Edit</button>
+                <button class="btn btn-sm btn-secondary">Promote</button>
+                <button class="btn btn-sm btn-outline">View Volunteers</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="event-card">
+            <img src="https://source.unsplash.com/random/600x400?worship" alt="Event" class="event-image">
+            <div class="event-details">
+              <div class="event-date">
+                <i class="fas fa-calendar-day"></i> July 2, 2023 • 10:00 AM
+              </div>
+              <h4 class="event-title">Holy Communion Service</h4>
+              <p class="event-description">
+                Special service of remembrance with holy communion and worship.
+              </p>
+              <div class="event-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Main Sanctuary</span>
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-sm btn-primary">Edit</button>
+                <button class="btn btn-sm btn-secondary">Promote</button>
+                <button class="btn btn-sm btn-outline">View Registrations</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Sermons Section -->
+      <section id="sermons-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-bible"></i> Sermon Library
+        </h2>
+        <p class="section-subtitle">
+          Manage your sermon library, create new sermon series, and track engagement with your messages.
+        </p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" onclick="openModal('uploadSermonModal')">
+              <i class="fas fa-upload"></i> Upload Sermon
+            </button>
+            <button class="btn btn-secondary" onclick="openModal('createSeriesModal')">
+              <i class="fas fa-folder-plus"></i> New Series
+            </button>
+          </div>
+          <div>
+            <input type="text" placeholder="Search sermons..." style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+          </div>
+        </div>
+        
+        <div class="sermons-container">
+          <div class="sermon-card">
+            <img src="https://source.unsplash.com/random/600x400?preaching" alt="Sermon" class="sermon-thumbnail">
+            <div class="sermon-details">
+              <span class="sermon-series">Faith Series</span>
+              <h4 class="sermon-title">The Power of Faith</h4>
+              <div class="sermon-meta">
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+                <span><i class="fas fa-calendar-day"></i> June 12, 2023</span>
+              </div>
+              <div class="sermon-actions">
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-play"></i> Play
+                </button>
+                <button class="btn btn-sm btn-secondary">
+                  <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-chart-bar"></i> Stats
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="sermon-card">
+            <img src="https://source.unsplash.com/random/600x400?bible" alt="Sermon" class="sermon-thumbnail">
+            <div class="sermon-details">
+              <span class="sermon-series">Love Series</span>
+              <h4 class="sermon-title">Walking in Love</h4>
+              <div class="sermon-meta">
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+                <span><i class="fas fa-calendar-day"></i> June 5, 2023</span>
+              </div>
+              <div class="sermon-actions">
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-play"></i> Play
+                </button>
+                <button class="btn btn-sm btn-secondary">
+                  <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-chart-bar"></i> Stats
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="sermon-card">
+            <img src="https://source.unsplash.com/random/600x400?pray" alt="Sermon" class="sermon-thumbnail">
+            <div class="sermon-details">
+              <span class="sermon-series">Prayer Series</span>
+              <h4 class="sermon-title">The Art of Prayer</h4>
+              <div class="sermon-meta">
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+                <span><i class="fas fa-calendar-day"></i> May 29, 2023</span>
+              </div>
+              <div class="sermon-actions">
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-play"></i> Play
+                </button>
+                <button class="btn btn-sm btn-secondary">
+                  <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-chart-bar"></i> Stats
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="sermon-card">
+            <img src="https://source.unsplash.com/random/600x400?hope" alt="Sermon" class="sermon-thumbnail">
+            <div class="sermon-details">
+              <span class="sermon-series">Hope Series</span>
+              <h4 class="sermon-title">Anchored in Hope</h4>
+              <div class="sermon-meta">
+                <span><i class="fas fa-user"></i> Rev. George Omondi</span>
+                <span><i class="fas fa-calendar-day"></i> May 22, 2023</span>
+              </div>
+              <div class="sermon-actions">
+                <button class="btn btn-sm btn-primary">
+                  <i class="fas fa-play"></i> Play
+                </button>
+                <button class="btn btn-sm btn-secondary">
+                  <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-chart-bar"></i> Stats
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Donations Section -->
+      <section id="donations-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-donate"></i> Donations Management
+        </h2>
+        <p class="section-subtitle">
+          Manage donation methods, track contributions, and generate reports for your ministry finances.
+        </p>
+        
+        <div class="donation-methods">
+          <div class="donation-card">
+            <div class="donation-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="donation-title">M-Pesa Donations</h3>
+            <p class="donation-desc">
+              Receive donations via M-Pesa mobile money transfer from your congregation and supporters.
+            </p>
+            <div class="donation-details">
+              <p><strong>Paybill Number:</strong> 123456</p>
+              <p><strong>Account Name:</strong> REV OMONDI MINISTRY</p>
+              <p><strong>Phone Number:</strong> 254712345678</p>
+            </div>
+            <button class="btn btn-success" onclick="copyToClipboard('Paybill: 123456\nAccount: REV OMONDI MINISTRY\nPhone: 254712345678')">
+              <i class="fas fa-copy"></i> Copy Details
+            </button>
+            <button class="btn btn-secondary" style="margin-top: 10px;" onclick="openModal('editMpesaModal')">
+              <i class="fas fa-edit"></i> Edit Details
+            </button>
+          </div>
+          
+          <div class="donation-card">
+            <div class="donation-icon">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3 class="donation-title">Credit/Debit Card</h3>
+            <p class="donation-desc">
+              Accept secure online donations using credit or debit cards from anywhere in the world.
+            </p>
+            <button class="btn btn-primary" onclick="openModal('cardDonationModal')">
+              <i class="fas fa-donate"></i> Donate Now
+            </button>
+          </div>
+          
+          <div class="donation-card">
+            <div class="donation-icon">
+              <i class="fas fa-bank"></i>
+            </div>
+            <h3 class="donation-title">Bank Transfer</h3>
+            <p class="donation-desc">
+              Provide bank details for direct transfers to your ministry account.
+            </p>
+            <div class="donation-details">
+              <p><strong>Bank Name:</strong> KCB Bank</p>
+              <p><strong>Account Name:</strong> Rev. George Omondi Ministry</p>
+              <p><strong>Account Number:</strong> 1234567890</p>
+              <p><strong>Branch:</strong> Nairobi Main</p>
+            </div>
+            <button class="btn btn-success" onclick="copyToClipboard('Bank Name: KCB Bank\nAccount Name: Rev. George Omondi Ministry\nAccount Number: 1234567890\nBranch: Nairobi Main')">
+              <i class="fas fa-copy"></i> Copy Details
+            </button>
+            <button class="btn btn-secondary" style="margin-top: 10px;" onclick="openModal('editBankModal')">
+              <i class="fas fa-edit"></i> Edit Details
+            </button>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-header">
+            <h3 class="card-title">Recent Donations</h3>
+            <div class="card-icon" style="background: var(--success-color);">
+              <i class="fas fa-hand-holding-usd"></i>
+            </div>
+          </div>
+          <div class="card-content">
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="background: rgba(0, 0, 0, 0.05);">
+                    <th style="padding: 12px; text-align: left;">Date</th>
+                    <th style="padding: 12px; text-align: left;">Donor</th>
+                    <th style="padding: 12px; text-align: left;">Amount</th>
+                    <th style="padding: 12px; text-align: left;">Method</th>
+                    <th style="padding: 12px; text-align: left;">Purpose</th>
+                    <th style="padding: 12px; text-align: left;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+                    <td style="padding: 12px;">June 15, 2023</td>
+                    <td style="padding: 12px;">John M.</td>
+                    <td style="padding: 12px;">KSh 5,000</td>
+                    <td style="padding: 12px;">M-Pesa</td>
+                    <td style="padding: 12px;">Tithe</td>
+                    <td style="padding: 12px;"><span style="color: var(--success-color);">Completed</span></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+                    <td style="padding: 12px;">June 14, 2023</td>
+                    <td style="padding: 12px;">Sarah W.</td>
+                    <td style="padding: 12px;">KSh 2,500</td>
+                    <td style="padding: 12px;">Card</td>
+                    <td style="padding: 12px;">Offering</td>
+                    <td style="padding: 12px;"><span style="color: var(--success-color);">Completed</span></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+                    <td style="padding: 12px;">June 12, 2023</td>
+                    <td style="padding: 12px;">Anonymous</td>
+                    <td style="padding: 12px;">KSh 10,000</td>
+                    <td style="padding: 12px;">Bank Transfer</td>
+                    <td style="padding: 12px;">Building Fund</td>
+                    <td style="padding: 12px;"><span style="color: var(--success-color);">Completed</span></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+                    <td style="padding: 12px;">June 10, 2023</td>
+                    <td style="padding: 12px;">Prayer Group</td>
+                    <td style="padding: 12px;">KSh 7,200</td>
+                    <td style="padding: 12px;">M-Pesa</td>
+                    <td style="padding: 12px;">Outreach</td>
+                    <td style="padding: 12px;"><span style="color: var(--success-color);">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+              <button class="btn btn-outline">
+                <i class="fas fa-download"></i> Export Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Children's Bible Study Section -->
+      <section id="children-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-child"></i> Children's Ministry
+        </h2>
+        <p class="section-subtitle">
+          Resources, videos, and tools for your children's bible study and Sunday school programs.
+        </p>
+        
+        <div class="card" style="margin-bottom: 30px;">
+          <div class="card-header">
+            <h3 class="card-title">Bible Stories for Kids</h3>
+            <div class="card-icon" style="background: var(--kids-color);">
+              <i class="fas fa-video"></i>
+            </div>
+          </div>
+          <div class="card-content">
+            <p>Engaging bible stories and lessons for children of all ages.</p>
+            
+            <div class="kids-videos">
+              <div class="video-card">
+                <div class="video-container">
+                  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                  <h4 class="video-title">David and Goliath</h4>
+                  <p class="video-desc">The classic story of David and Goliath for children</p>
+                  <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn btn-sm btn-primary">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn btn-sm btn-outline">
+                      <i class="fas fa-share"></i> Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="video-card">
+                <div class="video-container">
+                  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                  <h4 class="video-title">Noah's Ark</h4>
+                  <p class="video-desc">The story of Noah and the great flood</p>
+                  <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn btn-sm btn-primary">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn btn-sm btn-outline">
+                      <i class="fas fa-share"></i> Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="video-card">
+                <div class="video-container">
+                  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                  <h4 class="video-title">Jonah and the Whale</h4>
+                  <p class="video-desc">The story of Jonah and the big fish</p>
+                  <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn btn-sm btn-primary">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn btn-sm btn-outline">
+                      <i class="fas fa-share"></i> Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+              <button class="btn btn-primary" onclick="openModal('addVideoModal')">
+                <i class="fas fa-plus"></i> Add New Video
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Online Bible Study Sessions</h3>
+            <div class="card-icon" style="background: var(--kids-color);">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+          </div>
+          <div class="card-content">
+            <p>Join our online Bible study sessions for children:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+              <div class="tool-card" onclick="window.open('https://meet.google.com/new', '_blank')">
+                <div class="tool-icon">
+                  <i class="fab fa-google"></i>
+                </div>
+                <h4 class="tool-title">Google Meet</h4>
+                <p class="tool-desc">Join our weekly Bible study sessions via Google Meet</p>
+                <button class="btn btn-primary">
+                  <i class="fas fa-video"></i> Join Now
+                </button>
+              </div>
+              
+              <div class="tool-card" onclick="window.open('https://wa.me/254712345678', '_blank')">
+                <div class="tool-icon">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <h4 class="tool-title">WhatsApp Group</h4>
+                <p class="tool-desc">Join our WhatsApp group for daily Bible lessons</p>
+                <button class="btn btn-success">
+                  <i class="fas fa-comments"></i> Join Group
+                </button>
+              </div>
+              
+              <div class="tool-card" onclick="window.open('https://facebook.com/revgeorgeomondi/live', '_blank')">
+                <div class="tool-icon">
+                  <i class="fab fa-facebook"></i>
+                </div>
+                <h4 class="tool-title">Facebook Live</h4>
+                <p class="tool-desc">Watch our live Bible study sessions on Facebook</p>
+                <button class="btn btn-primary">
+                  <i class="fas fa-tv"></i> Watch Live
+                </button>
+              </div>
+              
+              <div class="tool-card" onclick="alert('Upcoming Children\'s Bible Study Sessions:\n\nEvery Sunday: 10:00 AM - 11:00 AM\nEvery Wednesday: 4:00 PM - 5:00 PM\nSpecial Holiday Sessions: Check announcements')">
+                <div class="tool-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4 class="tool-title">Upcoming Sessions</h4>
+                <p class="tool-desc">View our schedule of upcoming Bible study sessions</p>
+                <button class="btn btn-secondary">
+                  <i class="fas fa-list"></i> View Schedule
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Prayer Section -->
+      <section id="prayer-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-pray"></i> Prayer Wall
+        </h2>
+        <p class="section-subtitle">
+          Submit prayer requests, pray for others, and see how God is moving through prayer.
+        </p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <button class="btn btn-primary" onclick="openModal('addPrayerModal')">
+              <i class="fas fa-plus"></i> Add Prayer Request
+            </button>
+          </div>
+          <div>
+            <input type="text" placeholder="Search prayer requests..." style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+          </div>
+        </div>
+        
+        <div class="prayer-requests">
+          <div class="prayer-card">
+            <h4 class="prayer-title">Healing for Sarah</h4>
+            <p class="prayer-content">
+              Please pray for complete healing for Sarah who is battling cancer. The doctors have given a good prognosis but she needs strength for the treatment process.
+            </p>
+            <div class="prayer-meta">
+              <span><i class="fas fa-user"></i> Submitted by: John M.</span>
+              <span><i class="fas fa-calendar-day"></i> June 10, 2023</span>
+            </div>
+            <div class="prayer-actions">
+              <button class="btn btn-sm btn-primary">
+                <i class="fas fa-pray"></i> I Prayed
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-comment"></i> Encourage
+              </button>
+            </div>
+          </div>
+          
+          <div class="prayer-card">
+            <h4 class="prayer-title">Financial Breakthrough</h4>
+            <p class="prayer-content">
+              Our family is facing financial difficulties after unexpected medical bills. Praying for God's provision and wisdom to manage our resources.
+            </p>
+            <div class="prayer-meta">
+              <span><i class="fas fa-user"></i> Submitted by: Anonymous</span>
+              <span><i class="fas fa-calendar-day"></i> June 8, 2023</span>
+            </div>
+            <div class="prayer-actions">
+              <button class="btn btn-sm btn-primary">
+                <i class="fas fa-pray"></i> I Prayed
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-comment"></i> Encourage
+              </button>
+            </div>
+          </div>
+          
+          <div class="prayer-card">
+            <h4 class="prayer-title">Ministry Growth</h4>
+            <p class="prayer-content">
+              Praying for God to expand our ministry's reach and impact in the community. For open doors and divine connections with people who need to hear the gospel.
+            </p>
+            <div class="prayer-meta">
+              <span><i class="fas fa-user"></i> Submitted by: Rev. George Omondi</span>
+              <span><i class="fas fa-calendar-day"></i> June 5, 2023</span>
+            </div>
+            <div class="prayer-actions">
+              <button class="btn btn-sm btn-primary">
+                <i class="fas fa-pray"></i> I Prayed
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-comment"></i> Encourage
+              </button>
+            </div>
+          </div>
+          
+          <div class="prayer-card">
+            <h4 class="prayer-title">Family Restoration</h4>
+            <p class="prayer-content">
+              Please pray for reconciliation in our family. There's been division and misunderstanding that needs God's healing touch.
+            </p>
+            <div class="prayer-meta">
+              <span><i class="fas fa-user"></i> Submitted by: Mary W.</span>
+              <span><i class="fas fa-calendar-day"></i> June 3, 2023</span>
+            </div>
+            <div class="prayer-actions">
+              <button class="btn btn-sm btn-primary">
+                <i class="fas fa-pray"></i> I Prayed
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-comment"></i> Encourage
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Notes Section -->
+      <section id="notes-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-book"></i> My Notes
+        </h2>
+        <p class="section-subtitle">
+          Keep track of your sermon notes, bible study insights, and ministry ideas.
+        </p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <button class="btn btn-primary" onclick="openModal('addNoteModal')">
+              <i class="fas fa-plus"></i> Add New Note
+            </button>
+          </div>
+          <div>
+            <input type="text" placeholder="Search notes..." style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+          </div>
+        </div>
+        
+        <div class="notes-container">
+          <div class="note-card">
+            <h4 class="note-title">Sermon on Faith</h4>
+            <p class="note-content">
+              Key points from Sunday's message on faith:
+              - Faith is the substance of things hoped for
+              - Without faith it's impossible to please God
+              - Faith comes by hearing the Word
+              Application: Need to spend more time in the Word to build faith
+            </p>
+            <p class="note-date">Last updated: June 12, 2023</p>
+            <div class="note-actions">
+              <button class="btn btn-sm btn-primary" onclick="editNote(0)">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-tag"></i> Tag
+              </button>
+            </div>
+          </div>
+          
+          <div class="note-card">
+            <h4 class="note-title">Bible Study - John 3:16</h4>
+            <p class="note-content">
+              Insights from small group study:
+              - God's love is unconditional
+              - "World" means everyone, not just some
+              - Eternal life starts now, not just after death
+              Questions to explore: What does "believe" really mean in this context?
+            </p>
+            <p class="note-date">Last updated: June 8, 2023</p>
+            <div class="note-actions">
+              <button class="btn btn-sm btn-primary" onclick="editNote(1)">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-tag"></i> Tag
+              </button>
+            </div>
+          </div>
+          
+          <div class="note-card">
+            <h4 class="note-title">Outreach Ideas</h4>
+            <p class="note-content">
+              Potential outreach initiatives:
+              1. Monthly community feeding program
+              2. Free medical camp with local clinic
+              3. School supplies drive in August
+              4. Prison ministry partnership
+              Need to discuss with leadership team
+            </p>
+            <p class="note-date">Last updated: June 5, 2023</p>
+            <div class="note-actions">
+              <button class="btn btn-sm btn-primary" onclick="editNote(2)">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-tag"></i> Tag
+              </button>
+            </div>
+          </div>
+          
+          <div class="note-card">
+            <h4 class="note-title">Prayer Points</h4>
+            <p class="note-content">
+              Personal prayer list:
+              - Wisdom in ministry decisions
+              - Healing for Aunt Susan
+              - Financial provision for church building
+              - Salvation for neighbor family
+              - Breakthrough in youth ministry
+            </p>
+            <p class="note-date">Last updated: June 1, 2023</p>
+            <div class="note-actions">
+              <button class="btn btn-sm btn-primary" onclick="editNote(3)">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-secondary">
+                <i class="fas fa-share"></i> Share
+              </button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-tag"></i> Tag
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Teaching Tools Section -->
+      <section id="teaching-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-chalkboard-teacher"></i> Teaching Tools
+        </h2>
+        <p class="section-subtitle">
+          Resources and tools to enhance your bible teaching and discipleship.
+        </p>
+        
+        <div class="teaching-tools">
+          <div class="tool-card" onclick="openModal('virtualClassModal')">
+            <div class="tool-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <h3 class="tool-title">Virtual Classroom</h3>
+            <p class="tool-desc">Start a live video session with your students or bible study group</p>
+            <button class="btn btn-primary">
+              <i class="fas fa-rocket"></i> Launch
+            </button>
+          </div>
+          
+          <div class="tool-card" onclick="window.open('https://www.office.com/launch/word', '_blank')">
+            <div class="tool-icon">
+              <i class="fab fa-microsoft"></i>
+            </div>
+            <h3 class="tool-title">Microsoft Word</h3>
+            <p class="tool-desc">Create and edit sermon notes, bible studies, and teaching materials</p>
+            <button class="btn btn-primary">
+              <i class="fas fa-external-link-alt"></i> Open
+            </button>
+          </div>
+          
+          <div class="tool-card" onclick="openModal('screenShareModal')">
+            <div class="tool-icon">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3 class="tool-title">Screen Sharing</h3>
+            <p class="tool-desc">Share your screen during online teaching sessions</p>
+            <button class="btn btn-primary">
+              <i class="fas fa-share-square"></i> Share
+            </button>
+          </div>
+          
+          <div class="tool-card" onclick="openModal('resourceModal')">
+            <div class="tool-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h3 class="tool-title">Resource Library</h3>
+            <p class="tool-desc">Access Bible versions, commentaries, and study tools</p>
+            <button class="btn btn-primary">
+              <i class="fas fa-search"></i> Browse
+            </button>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-header">
+            <h3 class="card-title">Teaching Resources</h3>
+            <div class="card-icon" style="background: var(--secondary-color);">
+              <i class="fas fa-book"></i>
+            </div>
+          </div>
+          <div class="card-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+              <div style="text-align: center;">
+                <div style="font-size: 40px; color: var(--primary-color);">
+                  <i class="fas fa-bible"></i>
+                </div>
+                <h4 style="margin: 10px 0;">Bible Versions</h4>
+                <button class="btn btn-sm btn-outline" onclick="openModal('bibleVersionsModal')">
+                  View All
+                </button>
+              </div>
+              
+              <div style="text-align: center;">
+                <div style="font-size: 40px; color: var(--primary-color);">
+                  <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h4 style="margin: 10px 0;">Biblical Maps</h4>
+                <button class="btn btn-sm btn-outline" onclick="openModal('mapsModal')">
+                  Explore
+                </button>
+              </div>
+              
+              <div style="text-align: center;">
+                <div style="font-size: 40px; color: var(--primary-color);">
+                  <i class="fas fa-comment"></i>
+                </div>
+                <h4 style="margin: 10px 0;">Commentaries</h4>
+                <button class="btn btn-sm btn-outline" onclick="openModal('commentariesModal')">
+                  Browse
+                </button>
+              </div>
+              
+              <div style="text-align: center;">
+                <div style="font-size: 40px; color: var(--primary-color);">
+                  <i class="fas fa-images"></i>
+                </div>
+                <h4 style="margin: 10px 0;">Illustrations</h4>
+                <button class="btn btn-sm btn-outline" onclick="openModal('illustrationsModal')">
+                  View Gallery
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Whiteboard Section -->
+      <section id="whiteboard-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-paint-brush"></i> Interactive Whiteboard
+        </h2>
+        <p class="section-subtitle">
+          Collaborate in real-time with your team or students using this interactive whiteboard.
+        </p>
+        
+        <div class="whiteboard-container">
+          <div class="whiteboard-tools">
+            <div class="whiteboard-tool active" data-tool="pen" title="Pen">
+              <i class="fas fa-pen"></i>
+            </div>
+            <div class="whiteboard-tool" data-tool="eraser" title="Eraser">
+              <i class="fas fa-eraser"></i>
+            </div>
+            <div class="whiteboard-tool" data-tool="text" title="Text">
+              <i class="fas fa-font"></i>
+            </div>
+            <div class="whiteboard-tool" data-tool="shape" title="Shapes">
+              <i class="fas fa-shapes"></i>
+            </div>
+            <div class="whiteboard-tool" data-tool="clear" title="Clear">
+              <i class="fas fa-trash-alt"></i>
+            </div>
+            <input type="color" id="colorPicker" value="#000000" title="Color Picker">
+            <select style="padding: 8px; border-radius: 5px; border: 1px solid #ddd; margin-left: auto;">
+              <option>Line Width: Thin</option>
+              <option selected>Line Width: Medium</option>
+              <option>Line Width: Thick</option>
+            </select>
+          </div>
+          <canvas class="whiteboard-canvas" id="whiteboardCanvas"></canvas>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
+            <button class="btn btn-primary">
+              <i class="fas fa-save"></i> Save
+            </button>
+            <button class="btn btn-secondary">
+              <i class="fas fa-share"></i> Share
+            </button>
+            <button class="btn btn-outline">
+              <i class="fas fa-print"></i> Print
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Files Section -->
+      <section id="files-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fas fa-folder"></i> File Manager
+        </h2>
+        <p class="section-subtitle">
+          Store and organize your ministry documents, images, and media files.
+        </p>
+        
+        <div class="file-manager-container">
+          <div class="file-actions">
+            <button class="btn btn-primary" onclick="openModal('uploadFileModal')">
+              <i class="fas fa-upload"></i> Upload
+            </button>
+            <button class="btn btn-secondary" onclick="openModal('createFolderModal')">
+              <i class="fas fa-folder-plus"></i> New Folder
+            </button>
+            <div style="margin-left: auto;">
+              <input type="text" placeholder="Search files..." style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+            </div>
+          </div>
+          
+          <div style="display: flex; align-items: center; margin: 15px 0; padding: 10px; background: rgba(0, 0, 0, 0.05); border-radius: 5px;">
+            <i class="fas fa-folder" style="margin-right: 10px; color: var(--primary-color);"></i>
+            <span style="font-weight: 500;">Ministry Documents</span>
+            <span style="margin-left: auto; font-size: 13px; color: var(--dark-gray);">Last updated: Today</span>
+          </div>
+          
+          <div class="file-list">
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="file-name">Ministry Brochure.pdf</div>
+              <div class="file-meta">
+                <small>2.4 MB • Jun 1, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-word"></i>
+              </div>
+              <div class="file-name">Sermon Notes.docx</div>
+              <div class="file-meta">
+                <small>1.2 MB • May 28, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-powerpoint"></i>
+              </div>
+              <div class="file-name">Sunday Presentation.pptx</div>
+              <div class="file-meta">
+                <small>4.7 MB • May 25, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-excel"></i>
+              </div>
+              <div class="file-name">Ministry Budget.xlsx</div>
+              <div class="file-meta">
+                <small>1.8 MB • May 20, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-image"></i>
+              </div>
+              <div class="file-name">Outreach Photos.zip</div>
+              <div class="file-meta">
+                <small>15.2 MB • May 15, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="file-item">
+              <div class="file-icon">
+                <i class="fas fa-file-audio"></i>
+              </div>
+              <div class="file-name">Sermon Recording.mp3</div>
+              <div class="file-meta">
+                <small>25.7 MB • May 10, 2023</small>
+              </div>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Dark Mode Toggle -->
+  <div class="dark-mode-toggle" id="darkModeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+  
+  <!-- All Modals -->
+  
+  <!-- Add Event Modal -->
+  <div class="modal" id="addEventModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Event</h3>
+        <button class="close-modal" onclick="closeModal('addEventModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="eventTitle">Event Title</label>
+            <input type="text" class="form-control" id="eventTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="eventDate">Date & Time</label>
+            <input type="datetime-local" class="form-control" id="eventDate" required>
+          </div>
+          <div class="form-group">
+            <label for="eventLocation">Location</label>
+            <input type="text" class="form-control" id="eventLocation" required>
+          </div>
+          <div class="form-group">
+            <label for="eventDescription">Description</label>
+            <textarea class="form-control" id="eventDescription" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="eventImage">Event Image</label>
+            <input type="file" class="form-control" id="eventImage" accept="image/*">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addEventModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Upload Sermon Modal -->
+  <div class="modal" id="uploadSermonModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Upload New Sermon</h3>
+        <button class="close-modal" onclick="closeModal('uploadSermonModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="sermonTitle">Sermon Title</label>
+            <input type="text" class="form-control" id="sermonTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="sermonSpeaker">Speaker</label>
+            <input type="text" class="form-control" id="sermonSpeaker" required>
+          </div>
+          <div class="form-group">
+            <label for="sermonDate">Date Preached</label>
+            <input type="date" class="form-control" id="sermonDate" required>
+          </div>
+          <div class="form-group">
+            <label for="sermonSeries">Series (optional)</label>
+            <select class="form-control" id="sermonSeries">
+              <option value="">Select Series</option>
+              <option>Faith Series</option>
+              <option>Love Series</option>
+              <option>Prayer Series</option>
+              <option>Hope Series</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sermonDescription">Description</label>
+            <textarea class="form-control" id="sermonDescription" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sermonFile">Sermon File</label>
+            <input type="file" class="form-control" id="sermonFile" accept="audio/*,video/*" required>
+            <small>Supported formats: MP3, MP4, WAV</small>
+          </div>
+          <div class="form-group">
+            <label for="sermonThumbnail">Thumbnail Image (optional)</label>
+            <input type="file" class="form-control" id="sermonThumbnail" accept="image/*">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('uploadSermonModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload Sermon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Create Series Modal -->
+  <div class="modal" id="createSeriesModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Sermon Series</h3>
+        <button class="close-modal" onclick="closeModal('createSeriesModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="seriesTitle">Series Title</label>
+            <input type="text" class="form-control" id="seriesTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="seriesDescription">Description</label>
+            <textarea class="form-control" id="seriesDescription" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="seriesImage">Series Image</label>
+            <input type="file" class="form-control" id="seriesImage" accept="image/*">
+          </div>
+          <div class="form-group">
+            <label for="seriesStartDate">Start Date</label>
+            <input type="date" class="form-control" id="seriesStartDate">
+          </div>
+          <div class="form-group">
+            <label for="seriesEndDate">End Date</label>
+            <input type="date" class="form-control" id="seriesEndDate">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createSeriesModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Series</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Card Donation Modal -->
+  <div class="modal" id="cardDonationModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Make a Donation</h3>
+        <button class="close-modal" onclick="closeModal('cardDonationModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="donationAmount">Amount (KSh)</label>
+            <input type="number" class="form-control" id="donationAmount" min="10" required>
+          </div>
+          <div class="form-group">
+            <label for="donationName">Your Name</label>
+            <input type="text" class="form-control" id="donationName" required>
+          </div>
+          <div class="form-group">
+            <label for="donationEmail">Email Address</label>
+            <input type="email" class="form-control" id="donationEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+              <label for="cardExpiry">Expiry Date</label>
+              <input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+              <label for="cardCvv">CVV</label>
+              <input type="text" class="form-control" id="cardCvv" placeholder="123" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="donationPurpose">Purpose (optional)</label>
+            <select class="form-control" id="donationPurpose">
+              <option value="">General Donation</option>
+              <option>Tithe</option>
+              <option>Offering</option>
+              <option>Building Fund</option>
+              <option>Missions</option>
+              <option>Outreach</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('cardDonationModal')">Cancel</button>
+          <button type="submit" class="btn btn-success">
+            <i class="fas fa-donate"></i> Process Donation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Edit M-Pesa Details Modal -->
+  <div class="modal" id="editMpesaModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit M-Pesa Details</h3>
+        <button class="close-modal" onclick="closeModal('editMpesaModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="mpesaPaybill">Paybill Number</label>
+            <input type="text" class="form-control" id="mpesaPaybill" value="123456" required>
+          </div>
+          <div class="form-group">
+            <label for="mpesaAccount">Account Name</label>
+            <input type="text" class="form-control" id="mpesaAccount" value="REV OMONDI MINISTRY" required>
+          </div>
+          <div class="form-group">
+            <label for="mpesaPhone">Phone Number</label>
+            <input type="tel" class="form-control" id="mpesaPhone" value="254712345678" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editMpesaModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Edit Bank Details Modal -->
+  <div class="modal" id="editBankModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Bank Details</h3>
+        <button class="close-modal" onclick="closeModal('editBankModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="bankName">Bank Name</label>
+            <input type="text" class="form-control" id="bankName" value="KCB Bank" required>
+          </div>
+          <div class="form-group">
+            <label for="bankAccountName">Account Name</label>
+            <input type="text" class="form-control" id="bankAccountName" value="Rev. George Omondi Ministry" required>
+          </div>
+          <div class="form-group">
+            <label for="bankAccountNumber">Account Number</label>
+            <input type="text" class="form-control" id="bankAccountNumber" value="1234567890" required>
+          </div>
+          <div class="form-group">
+            <label for="bankBranch">Branch</label>
+            <input type="text" class="form-control" id="bankBranch" value="Nairobi Main" required>
+          </div>
+          <div class="form-group">
+            <label for="bankSwiftCode">SWIFT Code (optional)</label>
+            <input type="text" class="form-control" id="bankSwiftCode">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editBankModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Add Video Modal -->
+  <div class="modal" id="addVideoModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Bible Story Video</h3>
+        <button class="close-modal" onclick="closeModal('addVideoModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="videoTitle">Video Title</label>
+            <input type="text" class="form-control" id="videoTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="videoUrl">YouTube Video URL</label>
+            <input type="url" class="form-control" id="videoUrl" placeholder="https://www.youtube.com/embed/..." required>
+          </div>
+          <div class="form-group">
+            <label for="videoDescription">Description</label>
+            <textarea class="form-control" id="videoDescription" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="videoCategory">Category</label>
+            <select class="form-control" id="videoCategory">
+              <option>Bible Stories</option>
+              <option>Sunday School Lessons</option>
+              <option>Worship Songs</option>
+              <option>Memory Verses</option>
+              <option>Character Building</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="videoAgeGroup">Age Group</label>
+            <select class="form-control" id="videoAgeGroup">
+              <option>3-5 years</option>
+              <option>6-8 years</option>
+              <option>9-12 years</option>
+              <option>Teens</option>
+              <option>All Ages</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addVideoModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Add Prayer Modal -->
+  <div class="modal" id="addPrayerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Prayer Request</h3>
+        <button class="close-modal" onclick="closeModal('addPrayerModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="prayerTitle">Title</label>
+            <input type="text" class="form-control" id="prayerTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="prayerContent">Your Prayer Request</label>
+            <textarea class="form-control" id="prayerContent" rows="5" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="anonymousPrayer"> Post anonymously
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="prayerCategory">Category (optional)</label>
+            <select class="form-control" id="prayerCategory">
+              <option value="">General Prayer</option>
+              <option>Healing</option>
+              <option>Financial</option>
+              <option>Family</option>
+              <option>Salvation</option>
+              <option>Guidance</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addPrayerModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Prayer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Add Note Modal -->
+  <div class="modal" id="addNoteModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Note</h3>
+        <button class="close-modal" onclick="closeModal('addNoteModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="noteTitle">Title</label>
+            <input type="text" class="form-control" id="noteTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="noteContent">Content</label>
+            <textarea class="form-control" id="noteContent" rows="8" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="noteCategory">Category (optional)</label>
+            <select class="form-control" id="noteCategory">
+              <option value="">General Note</option>
+              <option>Sermon Notes</option>
+              <option>Bible Study</option>
+              <option>Ministry Ideas</option>
+              <option>Prayer List</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="noteTags">Tags (comma separated)</label>
+            <input type="text" class="form-control" id="noteTags" placeholder="faith, healing, provision">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addNoteModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Virtual Classroom Modal -->
+  <div class="modal" id="virtualClassModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Virtual Classroom</h3>
+        <button class="close-modal" onclick="closeModal('virtualClassModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Choose a platform to start your virtual teaching session:</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+          <button class="btn btn-primary" style="display: flex; flex-direction: column; align-items: center; padding: 20px;" onclick="window.open('https://meet.google.com/new', '_blank')">
+            <i class="fab fa-google" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <span>Google Meet</span>
+          </button>
+          
+          <button class="btn btn-success" style="display: flex; flex-direction: column; align-items: center; padding: 20px;" onclick="window.open('https://zoom.us/start/videomeeting', '_blank')">
+            <i class="fas fa-video" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <span>Zoom Meeting</span>
+          </button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+          <h4>Upcoming Sessions</h4>
+          <div style="background: rgba(0, 0, 0, 0.05); padding: 15px; border-radius: 5px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+              <div>
+                <strong>Bible Study</strong>
+                <div style="font-size: 13px; color: var(--dark-gray);">June 15, 2023 • 7:00 PM</div>
+              </div>
+              <button class="btn btn-sm btn-outline">Join</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+              <div>
+                <strong>Sunday School</strong>
+                <div style="font-size: 13px; color: var(--dark-gray);">June 18, 2023 • 9:00 AM</div>
+              </div>
+              <button class="btn btn-sm btn-outline">Join</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('virtualClassModal')">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Screen Share Modal -->
+  <div class="modal" id="screenShareModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Screen Sharing</h3>
+        <button class="close-modal" onclick="closeModal('screenShareModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Select what you'd like to share:</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+          <button class="btn btn-primary" style="display: flex; flex-direction: column; align-items: center; padding: 20px;">
+            <i class="fas fa-desktop" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <span>Entire Screen</span>
+          </button>
+          
+          <button class="btn btn-primary" style="display: flex; flex-direction: column; align-items: center; padding: 20px;">
+            <i class="fas fa-window-maximize" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <span>Application Window</span>
+          </button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+          <h4>Sharing Options</h4>
+          <div style="margin-top: 10px;">
+            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+              <input type="checkbox" style="margin-right: 10px;"> Share audio
+            </label>
+            <label style="display: flex; align-items: center; margin-bottom: 10px;">
+              <input type="checkbox" style="margin-right: 10px;"> Optimize for video
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('screenShareModal')">Cancel</button>
+        <button type="button" class="btn btn-primary">Start Sharing</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Resource Library Modal -->
+  <div class="modal" id="resourceModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Resource Library</h3>
+        <button class="close-modal" onclick="closeModal('resourceModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div style="text-align: center; padding: 20px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 5px;">
+            <i class="fas fa-bible" style="font-size: 40px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>Bible Versions</h4>
+            <p style="margin: 10px 0; font-size: 14px;">Access multiple Bible translations and versions</p>
+            <button class="btn btn-sm btn-primary" onclick="openModal('bibleVersionsModal')">Browse</button>
+          </div>
+          
+          <div style="text-align: center; padding: 20px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 5px;">
+            <i class="fas fa-map-marked-alt" style="font-size: 40px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>Biblical Maps</h4>
+            <p style="margin: 10px 0; font-size: 14px;">Explore maps of biblical locations and journeys</p>
+            <button class="btn btn-sm btn-primary" onclick="openModal('biblicalMapsModal')">View</button>
+          </div>
+          
+          <div style="text-align: center; padding: 20px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 5px;">
+            <i class="fas fa-comment" style="font-size: 40px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>Commentaries</h4>
+            <p style="margin: 10px 0; font-size: 14px;">Study Bible commentaries from trusted scholars</p>
+            <button class="btn btn-sm btn-primary" onclick="openModal('commentariesModal')">Read</button>
+          </div>
+          
+          <div style="text-align: center; padding: 20px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 5px;">
+            <i class="fas fa-images" style="font-size: 40px; color: var(--primary-color); margin-bottom: 10px;"></i>
+            <h4>Illustrations</h4>
+            <p style="margin: 10px 0; font-size: 14px;">Find illustrations and visuals for your sermons</p>
+            <button class="btn btn-sm btn-primary" onclick="openModal('illustrationsModal')">Browse</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('resourceModal')">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bible Versions Modal -->
+  <div class="modal" id="bibleVersionsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Bible Versions</h3>
+        <button class="close-modal" onclick="closeModal('bibleVersionsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="max-height: 400px; overflow-y: auto;">
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>King James Version (KJV)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/New-International-Version-NIV-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>New International Version (NIV)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/English-Standard-Version-ESV-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>English Standard Version (ESV)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/New-Living-Translation-NLT-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>New Living Translation (NLT)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/Amplified-Bible-AMP/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>Amplified Bible (AMP)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/Christian-Standard-Bible-CSB/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>Christian Standard Bible (CSB)</span>
+            </a>
+          </div>
+          <div style="padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+            <a href="https://www.biblegateway.com/versions/New-King-James-Version-NKJV-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>New King James Version (NKJV)</span>
+            </a>
+          </div>
+          <div style="padding: 10px;">
+            <a href="https://www.biblegateway.com/versions/Message-MSG-Bible/" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center;">
+              <i class="fas fa-bible" style="margin-right: 10px;"></i>
+              <span>The Message (MSG)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('bibleVersionsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Upload File Modal -->
+  <div class="modal" id="uploadFileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Upload File</h3>
+        <button class="close-modal" onclick="closeModal('uploadFileModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="fileUpload">Select File</label>
+            <input type="file" class="form-control" id="fileUpload" required>
+          </div>
+          <div class="form-group">
+            <label for="fileFolder">Folder</label>
+            <select class="form-control" id="fileFolder">
+              <option>Ministry Documents</option>
+              <option>Sermons</option>
+              <option>Events</option>
+              <option>Outreach</option>
+              <option>Administration</option>
+              <option>Create New Folder...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fileName">File Name (optional)</label>
+            <input type="text" class="form-control" id="fileName">
+          </div>
+          <div class="form-group">
+            <label for="fileDescription">Description (optional)</label>
+            <textarea class="form-control" id="fileDescription" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('uploadFileModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload File</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Create Folder Modal -->
+  <div class="modal" id="createFolderModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Folder</h3>
+        <button class="close-modal" onclick="closeModal('createFolderModal')">&times;</button>
+      </div>
+      <form>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="folderName">Folder Name</label>
+            <input type="text" class="form-control" id="folderName" required>
+          </div>
+          <div class="form-group">
+            <label for="parentFolder">Parent Folder (optional)</label>
+            <select class="form-control" id="parentFolder">
+              <option value="">Root Directory</option>
+              <option>Ministry Documents</option>
+              <option>Sermons</option>
+              <option>Events</option>
+              <option>Outreach</option>
+              <option>Administration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="folderDescription">Description (optional)</label>
+            <textarea class="form-control" id="folderDescription" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createFolderModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    // DOM Elements
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const whiteboardCanvas = document.getElementById('whiteboardCanvas');
+    
+    // State variables
+    let notes = [
+      {
+        title: "Sermon on Faith",
+        content: "Key points from Sunday's message on faith:\n- Faith is the substance of things hoped for\n- Without faith it's impossible to please God\n- Faith comes by hearing the Word\nApplication: Need to spend more time in the Word to build faith",
+        date: "June 12, 2023"
+      },
+      {
+        title: "Bible Study - John 3:16",
+        content: "Insights from small group study:\n- God's love is unconditional\n- \"World\" means everyone, not just some\n- Eternal life starts now, not just after death\nQuestions to explore: What does \"believe\" really mean in this context?",
+        date: "June 8, 2023"
+      },
+      {
+        title: "Outreach Ideas",
+        content: "Potential outreach initiatives:\n1. Monthly community feeding program\n2. Free medical camp with local clinic\n3. School supplies drive in August\n4. Prison ministry partnership\nNeed to discuss with leadership team",
+        date: "June 5, 2023"
+      }
+    ];
+    
+    // Initialize Whiteboard
+    function initWhiteboard() {
+      const ctx = whiteboardCanvas.getContext('2d');
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, whiteboardCanvas.width, whiteboardCanvas.height);
+      
+      // Set up drawing tools
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+      let currentTool = 'pen';
+      let currentColor = '#000000';
+      let lineWidth = 5;
+      
+      // Set canvas size
+      function resizeCanvas() {
+        const container = whiteboardCanvas.parentElement;
+        whiteboardCanvas.width = container.clientWidth - 2; // account for border
+        whiteboardCanvas.height = 500;
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, whiteboardCanvas.width, whiteboardCanvas.height);
+      }
+      
+      // Handle mouse/touch events
+      function startDrawing(e) {
+        isDrawing = true;
+        [lastX, lastY] = getPosition(e);
+      }
+      
+      function draw(e) {
+        if (!isDrawing) return;
+        
+        const [x, y] = getPosition(e);
+        
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        
+        if (currentTool === 'eraser') {
+          ctx.strokeStyle = 'white';
+          ctx.lineWidth = 20;
+        } else {
+          ctx.strokeStyle = currentColor;
+          ctx.lineWidth = lineWidth;
+        }
+        
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        
+        [lastX, lastY] = [x, y];
+      }
+      
+      function stopDrawing() {
+        isDrawing = false;
+      }
+      
+      function getPosition(e) {
+        const rect = whiteboardCanvas.getBoundingClientRect();
+        let x, y;
+        
+        if (e.touches) {
+          x = e.touches[0].clientX - rect.left;
+          y = e.touches[0].clientY - rect.top;
+        } else {
+          x = e.clientX - rect.left;
+          y = e.clientY - rect.top;
+        }
+        
+        return [x, y];
+      }
+      
+      // Set up event listeners
+      whiteboardCanvas.addEventListener('mousedown', startDrawing);
+      whiteboardCanvas.addEventListener('mousemove', draw);
+      whiteboardCanvas.addEventListener('mouseup', stopDrawing);
+      whiteboardCanvas.addEventListener('mouseout', stopDrawing);
+      
+      whiteboardCanvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        startDrawing(e.touches[0]);
+      });
+      
+      whiteboardCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        draw(e.touches[0]);
+      });
+      
+      whiteboardCanvas.addEventListener('touchend', stopDrawing);
+      
+      // Tool selection
+      document.querySelectorAll('.whiteboard-tool').forEach(tool => {
+        tool.addEventListener('click', function() {
+          document.querySelectorAll('.whiteboard-tool').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          currentTool = this.getAttribute('data-tool');
+          
+          if (currentTool === 'clear') {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, whiteboardCanvas.width, whiteboardCanvas.height);
+          }
+        });
+      });
+      
+      // Color picker
+      document.getElementById('colorPicker').addEventListener('input', function() {
+        currentColor = this.value;
+      });
+      
+      // Line width selector
+      document.querySelector('select').addEventListener('change', function() {
+        if (this.value.includes('Thin')) lineWidth = 2;
+        else if (this.value.includes('Medium')) lineWidth = 5;
+        else if (this.value.includes('Thick')) lineWidth = 10;
+      });
+      
+      // Initial resize
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+    }
+    
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      } else {
+        localStorage.removeItem('darkMode');
+        darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      }
+    }
+    
+    // Check for saved dark mode preference
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Navigation
+    function showSection(section) {
+      // Hide all sections
+      document.querySelectorAll('main section').forEach(sec => {
+        sec.style.display = 'none';
+      });
+      
+      // Show the requested section
+      document.getElementById(`${section}-section`).style.display = 'block';
+      
+      // Update active nav link
+      document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === section) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Special setup for certain sections
+      if (section === 'whiteboard') {
+        initWhiteboard();
+      }
+    }
+    
+    // Set up navigation
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(this.getAttribute('data-section'));
+      });
+    });
+    
+    // Modal functions
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+    
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+    
+    // Close modals when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+      }
+    });
+    
+    // Edit note function
+    function editNote(index) {
+      const note = notes[index];
+      document.getElementById('noteTitle').value = note.title;
+      document.getElementById('noteContent').value = note.content;
+      openModal('addNoteModal');
+    }
+    
+    // Copy to clipboard function
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+        prompt('Copy these details:', text);
+      });
+    }
+    
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set up dark mode toggle
+      darkModeToggle.addEventListener('click', toggleDarkMode);
+      
+      // Initialize whiteboard if on that section
+      if (document.getElementById('whiteboard-section').style.display !== 'none') {
+        initWhiteboard();
+      }
+    });
+  </script>
+</body>
+</html>
